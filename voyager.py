@@ -114,8 +114,30 @@ class CacheManager:
             cache.clear()
 
 
+class WebUser(metaclass=PoolMeta):
+    __name__ = 'web.user'
+
+    @classmethod
+    def set_password(cls, users, name, value):
+        super().set_password(users, name, value)
+        if value != 'x' * 10:
+            Session = Pool().get('www.session')
+            Session.delete(Session.search([
+                        ('user', 'in', list(map(int, users))),
+                        ]))
+
+
 class User(metaclass=PoolMeta):
     __name__ = 'res.user'
+
+    @classmethod
+    def set_password(cls, users, name, value):
+        super().set_password(users, name, value)
+        if value != 'x' * 10:
+            Session = Pool().get('www.session')
+            Session.delete(Session.search([
+                        ('system_user', 'in', list(map(int, users))),
+                        ]))
 
     @classmethod
     def on_modification(cls, mode, users, field_names=None):
@@ -490,6 +512,10 @@ class Site(DeactivableMixin, ModelSQL, ModelView):
                 response.headers['HX-Trigger'] = ', '.join(
                     list(Trigger.get_triggers()))
             if response:
+                if session.id in Transaction().delete_records[Session.__name__]:
+                    # A password change can revoke the session serving this request.
+                    with Transaction().set_context(site=site):
+                        session = Session.new()
                 cls.set_session_cookie(response, session)
             return response
 
