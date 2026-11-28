@@ -17,6 +17,7 @@ def register():
         voyager.Component,
         voyager.VoyagerURI,
         voyager.User,
+        voyager.WebUser,
         utils.Menu,
         voyager.VoyagerUriBuilderAsk,
         voyager.VoyagerUriBuilderResult,
