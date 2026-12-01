@@ -44,6 +44,7 @@ class VoyagerWSGI(object):
         retry = config.getint('database', 'retry')
         count = 0
         context = {
+            'client': 'voyager:%s' % (self.site_type or 'unknown'),
             '_request': {
                 'remote_addr': request.remote_addr,
                 'http_host': request.environ.get('HTTP_HOST'),
