@@ -1184,7 +1184,7 @@ class VoyagerURI(DeactivableMixin, ModelSQL, ModelView):
                 if not hasattr(Model, '__table__'):
                     continue
                 table = Model.__table__()
-                for sub_ids in grouped_slice(ids):
+                for sub_ids in grouped_slice(ids, count=1000):
                     query = table.select(
                         table.id.as_('id'),
                         table.write_date.as_('write_date'),
@@ -1368,7 +1368,7 @@ class VoyagerUriBuilder(Wizard):
             Model = pool.get(model_name)
             if not hasattr(Model, 'generate_uri'):
                 continue
-            for records in grouped_slice(Model.search([])):
+            for records in grouped_slice(Model.search([]), count=1000):
                 Model.generate_uri(list(records), sites=sites)
 
         self.result.result = 'URIs generated for models: %s' % ', '.join(
