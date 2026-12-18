@@ -22,7 +22,7 @@ from trytond.transaction import Transaction
 from trytond.tools import grouped_slice, reduce_ids
 from werkzeug.routing import Map, Rule
 from werkzeug.wrappers import Response
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException, MethodNotAllowed
 
 CACHE_ENABLED = config.getboolean('voyager', 'cache_enabled', default=True)
 CACHE_TIMEOUT = config.getint('voyager', 'cache_timeout', default=60 * 60)
@@ -378,18 +378,19 @@ class Site(DeactivableMixin, ModelSQL, ModelView):
         except:
             raise ValueError('No component found %s' % component_model)
 
+        if not error:
+            methods = Component._method
+            methods = [methods] if isinstance(methods, str) else list(methods)
+            if 'GET' in methods and 'HEAD' not in methods:
+                methods.append('HEAD')
+            if request.method not in methods:
+                return MethodNotAllowed(methods).get_response(request.environ)
+
         if request_to_render.method == 'POST':
-            # In case we have a post method, use the request form as args. This
-            # means that we have a componet for each form and the form and
-            # the componet will need to have the same number of fields.
-            # If we have any valu in the original args, we add the request
-            # forms values to the existent args dictionary, if we dont have any
-            # args, replace the original args with the request form values.
-            if args:
-                for request_key in dict(request_to_render.form):
-                    args[request_key] = request_to_render.form[request_key]
-            else:
-                args = request_to_render.form
+            # Form values must not replace the resource selected by the route.
+            args = dict(args)
+            for request_key in request_to_render.form:
+                args.setdefault(request_key, request_to_render.form[request_key])
 
         # Check the session
         with Transaction().set_context(site=site):
