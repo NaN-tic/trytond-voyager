@@ -1111,8 +1111,7 @@ class VoyagerURI(DeactivableMixin, ModelSQL, ModelView):
     def _sitemap_where(cls, table, site):
         return ((table.site == site.id)
             & (table.active == True)
-            & (table.show_sitemap == True)
-            & (table.main_uri == None))
+            & (table.show_sitemap == True))
 
     @classmethod
     def _sitemap_rows(cls, site):
