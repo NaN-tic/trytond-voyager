@@ -281,3 +281,59 @@ msgstr "Cancel·la"
 msgctxt "wizard_button:www.uri.builder,result,end:"
 msgid "Close"
 msgstr "Tanca"
+
+msgctxt "field:www.uri,show_sitemap:"
+msgid "Sitemap"
+msgstr "Mapa del lloc web"
+
+msgctxt "field:www.uri,url:"
+msgid "URL"
+msgstr "URL"
+
+msgctxt "field:www.uri.builder.ask,sites:"
+msgid "Sites"
+msgstr "Llocs web"
+
+msgctxt "model:Component,string:"
+msgid "Component"
+msgstr "Component"
+
+msgctxt "model:ir.message,text:msg_menu_site_mismatch"
+msgid "The site of a menu must match the site of its parent menu."
+msgstr "El lloc web del menú ha de coincidir amb el del menú superior."
+
+msgctxt "model:www.menu,string:"
+msgid "Www Menu"
+msgstr "Menú WWW"
+
+msgctxt "model:www.session,string:"
+msgid "Www Session"
+msgstr "Sessió"
+
+msgctxt "model:www.site,string:"
+msgid "Www Site"
+msgstr "Lloc web"
+
+msgctxt "model:www.uri,string:"
+msgid "Www Uri"
+msgstr "URI de Voyager"
+
+msgctxt "model:www.uri.builder.ask,string:"
+msgid "Www Uri Builder Ask"
+msgstr "Pregunta del generador d'URI de Voyager"
+
+msgctxt "model:www.uri.builder.result,string:"
+msgid "Www Uri Builder Result"
+msgstr "Resultat del generador d'URI de Voyager"
+
+msgctxt "selection:ir.translation,type:"
+msgid "Voyager"
+msgstr "Voyager"
+
+msgctxt "view:www.uri.builder.ask:"
+msgid "Models"
+msgstr "Models"
+
+msgctxt "view:www.uri.builder.ask:"
+msgid "Sites"
+msgstr "Llocs web"
